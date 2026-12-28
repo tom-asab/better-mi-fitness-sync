@@ -11,7 +11,6 @@ import androidx.health.connect.client.records.BoneMassRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord
 import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.WeightRecord
-import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.health.connect.client.units.Mass
@@ -37,7 +36,8 @@ internal class AndroidWeightHealthStore(
                     time = time,
                     zoneOffset = ZoneOffsetResolver.fromMiOrSystem(measurement.tzIn15Min, time),
                     weight = Mass.kilograms(measurement.weightKg),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.autoRecorded(
+                        device = WatchMetadata.scaleDevice,
                         clientRecordId = HealthRecordIds.weight(measurement.timestamp),
                         clientRecordVersion = HealthRecordIds.version(
                             measurement.timestamp,
@@ -56,7 +56,8 @@ internal class AndroidWeightHealthStore(
                     time = time,
                     zoneOffset = ZoneOffsetResolver.fromMiOrSystem(measurement.tzIn15Min, time),
                     percentage = Percentage(fat),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.autoRecorded(
+                        device = WatchMetadata.scaleDevice,
                         clientRecordId = HealthRecordIds.bodyFat(measurement.timestamp),
                         clientRecordVersion = HealthRecordIds.version(
                             measurement.timestamp,
@@ -75,7 +76,8 @@ internal class AndroidWeightHealthStore(
                     time = time,
                     zoneOffset = ZoneOffsetResolver.fromMiOrSystem(measurement.tzIn15Min, time),
                     mass = Mass.kilograms(mass),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.autoRecorded(
+                        device = WatchMetadata.scaleDevice,
                         clientRecordId = HealthRecordIds.leanBodyMass(measurement.timestamp),
                         clientRecordVersion = HealthRecordIds.version(
                             measurement.timestamp,
@@ -94,7 +96,8 @@ internal class AndroidWeightHealthStore(
                     time = time,
                     zoneOffset = ZoneOffsetResolver.fromMiOrSystem(measurement.tzIn15Min, time),
                     mass = Mass.kilograms(mass),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.autoRecorded(
+                        device = WatchMetadata.scaleDevice,
                         clientRecordId = HealthRecordIds.bodyWaterMass(measurement.timestamp),
                         clientRecordVersion = HealthRecordIds.version(
                             measurement.timestamp,
@@ -113,7 +116,8 @@ internal class AndroidWeightHealthStore(
                     time = time,
                     zoneOffset = ZoneOffsetResolver.fromMiOrSystem(measurement.tzIn15Min, time),
                     mass = Mass.kilograms(mass),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.autoRecorded(
+                        device = WatchMetadata.scaleDevice,
                         clientRecordId = HealthRecordIds.boneMass(measurement.timestamp),
                         clientRecordVersion = HealthRecordIds.version(
                             measurement.timestamp,
@@ -132,7 +136,8 @@ internal class AndroidWeightHealthStore(
                     time = time,
                     zoneOffset = ZoneOffsetResolver.fromMiOrSystem(measurement.tzIn15Min, time),
                     basalMetabolicRate = Power.kilocaloriesPerDay(rate),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.autoRecorded(
+                        device = WatchMetadata.scaleDevice,
                         clientRecordId = HealthRecordIds.basalMetabolicRate(measurement.timestamp),
                         clientRecordVersion = HealthRecordIds.version(
                             measurement.timestamp,

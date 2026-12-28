@@ -31,7 +31,6 @@ import androidx.health.connect.client.records.StepsCadenceRecord
 import androidx.health.connect.client.records.StepsRecord as HcStepsRecord
 import androidx.health.connect.client.records.Vo2MaxRecord
 import androidx.health.connect.client.records.WeightRecord
-import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.units.Energy
 import androidx.health.connect.client.units.Length
 import androidx.health.connect.client.units.Percentage
@@ -140,7 +139,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                         beatsPerMinute = sample.bpm.toLong(),
                     )
                 },
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.heartRateWindow(windowStart),
                     clientRecordVersion = HealthRecordIds.version(
                         ordered.joinToString("|") { "${it.timestamp}:${it.bpm}:${it.tzIn15Min}" },
@@ -161,7 +160,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 time = time,
                 zoneOffset = ZoneOffsetResolver.fromMiOrSystem(sample.tzIn15Min, time),
                 beatsPerMinute = sample.bpm.toLong(),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.restingHeartRate(sample.timestamp),
                     clientRecordVersion = HealthRecordIds.version(
                         sample.timestamp,
@@ -198,7 +197,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                         stage = mapSleepStage(stage.stage),
                     )
                 },
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.sleepSession(session.startTime),
                     // Monotonic in end time so fuller/later syncs overwrite stale
                     // truncated sessions (HC upsert needs a higher version).
@@ -233,7 +232,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 startZoneOffset = zo,
                 endZoneOffset = ZoneOffsetResolver.fromMiOrSystem(record.tzIn15Min, end),
                 count = record.steps.toLong(),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = if (record.workoutAdjusted) {
                         HealthRecordIds.stepsPiece(ts, record.endTime ?: ts + 899)
                     } else {
@@ -263,7 +262,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 startZoneOffset = zo,
                 endZoneOffset = ZoneOffsetResolver.fromMiOrSystem(s.tzIn15Min, Instant.ofEpochSecond(s.endTime)),
                 distance = Length.meters(s.meters),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = if (s.workoutAdjusted) {
                         HealthRecordIds.distancePiece(s.startTime, s.endTime)
                     } else {
@@ -316,7 +315,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 startZoneOffset = zo,
                 endZoneOffset = ZoneOffsetResolver.fromMiOrSystem(s.tzIn15Min, Instant.ofEpochSecond(s.endTime)),
                 energy = Energy.kilocalories(s.kilocalories),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = if (s.workoutAdjusted) {
                         HealthRecordIds.activeCaloriesPiece(s.startTime, s.endTime)
                     } else {
@@ -390,7 +389,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 time = time,
                 zoneOffset = ZoneOffsetResolver.fromMiOrSystem(sample.tzIn15Min, time),
                 percentage = Percentage(sample.percentage.toDouble()),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.spo2(sample.timestamp),
                     clientRecordVersion = HealthRecordIds.version(
                         sample.timestamp,
@@ -413,7 +412,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 zoneOffset = ZoneOffsetResolver.fromMiOrSystem(s.tzIn15Min, time),
                 systolic = Pressure.millimetersOfMercury(s.systolicMmhg.toDouble()),
                 diastolic = Pressure.millimetersOfMercury(s.diastolicMmhg.toDouble()),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.bloodPressure(s.timestamp),
                     clientRecordVersion = HealthRecordIds.version(
                         s.timestamp,
@@ -438,7 +437,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 time = time,
                 zoneOffset = ZoneOffsetResolver.fromMiOrSystem(s.tzIn15Min, time),
                 temperature = Temperature.celsius(body),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.bodyTemperature(s.timestamp),
                     clientRecordVersion = HealthRecordIds.version(s.timestamp, body, s.tzIn15Min),
                 ),
@@ -464,7 +463,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                     ),
                 ),
                 baseline = Temperature.celsius(skin),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.skinTemperature(s.timestamp),
                     clientRecordVersion = HealthRecordIds.version(s.timestamp, skin, s.tzIn15Min),
                 ),
@@ -483,7 +482,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 zoneOffset = ZoneOffsetResolver.fromMiOrSystem(s.tzIn15Min, time),
                 vo2MillilitersPerMinuteKilogram = s.mlPerKgMin,
                 measurementMethod = Vo2MaxRecord.MEASUREMENT_METHOD_OTHER,
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.vo2Max(s.timestamp),
                     clientRecordVersion = HealthRecordIds.version(
                         s.timestamp,
@@ -506,7 +505,7 @@ actual class HealthWriter(private val context: Context) : HealthStore {
                 time = time,
                 zoneOffset = ZoneOffsetResolver.fromMiOrSystem(s.tzIn15Min, time),
                 heartRateVariabilityMillis = s.hrvMs,
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.autoRecorded(
                     clientRecordId = HealthRecordIds.hrv(s.timestamp),
                     clientRecordVersion = HealthRecordIds.version(
                         s.timestamp,

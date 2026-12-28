@@ -11,7 +11,6 @@ import androidx.health.connect.client.records.PowerRecord
 import androidx.health.connect.client.records.SpeedRecord
 import androidx.health.connect.client.records.StepsCadenceRecord
 import androidx.health.connect.client.records.StepsRecord as HcStepsRecord
-import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.units.Energy
 import androidx.health.connect.client.units.Length
 import androidx.health.connect.client.units.Power
@@ -36,7 +35,7 @@ class AndroidWorkoutRecordFactory {
             mapping.title,
             mapping.healthConnectType,
         )
-        val meta = Metadata.manualEntry(
+        val meta = WatchMetadata.activelyRecorded(
             clientRecordId = HealthRecordIds.workout(session.startTime),
             clientRecordVersion = version,
         )
@@ -74,7 +73,7 @@ class AndroidWorkoutRecordFactory {
                 startZoneOffset = zo,
                 endZoneOffset = zoneOffsetOf(session, end),
                 distance = Length.meters(d),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.activelyRecorded(
                     clientRecordId = HealthRecordIds.workout(session.startTime) + ":dist",
                     clientRecordVersion = version,
                 ),
@@ -87,7 +86,7 @@ class AndroidWorkoutRecordFactory {
                 startZoneOffset = zo,
                 endZoneOffset = zoneOffsetOf(session, end),
                 energy = Energy.kilocalories(c),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.activelyRecorded(
                     clientRecordId = HealthRecordIds.workout(session.startTime) + ":kcal",
                     clientRecordVersion = version,
                 ),
@@ -100,7 +99,7 @@ class AndroidWorkoutRecordFactory {
                 startZoneOffset = zo,
                 endZoneOffset = zoneOffsetOf(session, end),
                 count = steps.toLong(),
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.activelyRecorded(
                     clientRecordId = HealthRecordIds.workout(session.startTime) + ":steps",
                     clientRecordVersion = version,
                 ),
@@ -114,7 +113,7 @@ class AndroidWorkoutRecordFactory {
                     startZoneOffset = zo,
                     endZoneOffset = zoneOffsetOf(session, end),
                     elevation = Length.meters(gain),
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.activelyRecorded(
                         clientRecordId = HealthRecordIds.workout(session.startTime) + ":elev",
                         clientRecordVersion = version,
                     ),
@@ -149,7 +148,7 @@ class AndroidWorkoutRecordFactory {
             startZoneOffset = zoneOffsetOf(session, hrStart),
             endZoneOffset = zoneOffsetOf(session, hrEnd),
             samples = samples,
-            metadata = Metadata.manualEntry(
+            metadata = WatchMetadata.activelyRecorded(
                 clientRecordId = HealthRecordIds.workout(session.startTime) + ":hr",
                 clientRecordVersion = version,
             ),
@@ -179,7 +178,7 @@ class AndroidWorkoutRecordFactory {
                 startZoneOffset = zoneOffsetOf(session, s0),
                 endZoneOffset = zoneOffsetOf(session, s1),
                 samples = samples,
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.activelyRecorded(
                     clientRecordId = HealthRecordIds.workout(session.startTime) + ":spd",
                     clientRecordVersion = version,
                 ),
@@ -218,7 +217,7 @@ class AndroidWorkoutRecordFactory {
                     startZoneOffset = zoneOffsetOf(session, s0),
                     endZoneOffset = zoneOffsetOf(session, s1),
                     samples = samples,
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.activelyRecorded(
                         clientRecordId = HealthRecordIds.workout(session.startTime) + ":pcad",
                         clientRecordVersion = version,
                     ),
@@ -236,7 +235,7 @@ class AndroidWorkoutRecordFactory {
                     startZoneOffset = zoneOffsetOf(session, s0),
                     endZoneOffset = zoneOffsetOf(session, s1),
                     samples = samples,
-                    metadata = Metadata.manualEntry(
+                    metadata = WatchMetadata.activelyRecorded(
                         clientRecordId = HealthRecordIds.workout(session.startTime) + ":cad",
                         clientRecordVersion = version,
                     ),
@@ -268,7 +267,7 @@ class AndroidWorkoutRecordFactory {
                 startZoneOffset = zoneOffsetOf(session, s0),
                 endZoneOffset = zoneOffsetOf(session, s1),
                 samples = samples,
-                metadata = Metadata.manualEntry(
+                metadata = WatchMetadata.activelyRecorded(
                     clientRecordId = HealthRecordIds.workout(session.startTime) + ":pow",
                     clientRecordVersion = version,
                 ),
